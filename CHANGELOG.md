@@ -4,6 +4,30 @@ Semua perubahan penting pada proyek portofolio dicatat di sini.
 
 ---
 
+## [2026-11-29 · sesi 19] Redesign Visual v2.0 — Glassmorphism Modern & Animasi Interaktif
+
+### 🎨 Peningkatan Desain & Animasi
+- **`style.css` (v2.0)**:
+  - Menambahkan variabel tema glassmorphism (`--glass-bg`, `--glass-border`, `--glass-blur`, `--glow-cyan`, `--glow-indigo`) dan gaya `.gradient-text` beranimasi (`@keyframes gradientShift`).
+  - Menambahkan latar belakang orb bercahaya (`.bg-orb` dengan `@keyframes orbFloat`), komponen kartu kaca buram `.glass-card` (mode terang & gelap) dan `.glass-card-dark`, efek `.shimmer-border`, `.glow-btn` (`isolation: isolate`), `.float-card`, `.pulse-dot`, `.tech-badge`, `.project-img`, `.section-divider`, tombol `.back-to-top` glassmorphism, serta indikator aktif `.nav-active` dengan glow.
+  - Menyempurnakan `.stagger-child` (`@keyframes staggerIn` menggunakan properti `translate` agar efek hover `transform` dan tilt 3D tidak terhalang CSS cascade) serta memastikan `@media (prefers-reduced-motion: reduce)` menonaktifkan seluruh animasi dekoratif.
+  - Memperbarui `@media print` agar `.bg-orb` dan `.shimmer-border::before` disembunyikan, `.stagger-child` tetap terlihat, `.glass-card` / `.glass-card-dark` diberi `break-inside: avoid`, dan `.gradient-text` tercetak gelap terbaca.
+- **`script.js` (v2.0)**:
+  - Menyesuaikan opsi scroll reveal (`threshold: 0.02`, `rootMargin: '0px 0px -20px 0px'`) agar section bertinggi besar seperti `#projects` langsung muncul di layar kecil.
+  - Menambahkan efek parallax mouse pada hero orbs (`.hero-parallax .bg-orb` via `style.translate`), efek 3D hover tilt pada `.glass-tilt` yang dibatasi pada perangkat pointer presisi (`(hover: hover) and (pointer: fine)`), dan dukungan animasi counter `[data-count-to]` dengan kepatuhan `prefers-reduced-motion`.
+- **`index.html`**:
+  - Menerapkan navbar dan drawer `#mobileMenu` glassmorphism (`nav-blur`), tombol CTA `.glow-btn`, 3 background orb animasi & `.float-card` di hero, `.section-divider` + hover tint di 4 pilar, `.glass-card` / `.glass-tilt` / `.shimmer-border` di section Tentang, Pendekatan, Keahlian, Pendidikan, dan Sertifikasi.
+  - Memperbarui section `#projects` (ambient orbs, shimmer border, zoom screenshot `.project-img`, `.tech-badge`, `.glass-card-dark` pada 3 kartu ringkasan), memperbaiki kelas `p-5/70` menjadi `p-5` di Arah Kontribusi, menyamakan efek hover link TikTok di `#contact`, menerapkan footer glassmorphism, dan memperbaiki seluruh karakter UTF-8 (`—`, `·`, `×`, `©`).
+- **Utilitas & Kebersihan**:
+  - Memperbarui `tools/audit-manual-q1-q3.py` untuk memverifikasi selector v2.0 pada `@media print` dan menghapus skrip perbaikan sementara (`tools/fix_encoding.py`, `tools/inspect_bytes.py`).
+
+### ✅ Hasil Verifikasi
+- `tools/check-site.py`: **7 ok, 0 peringatan, 0 error** (15 ID unik, 19 anchor internal, 8 file lokal, 10 tag meta, 1 JSON-LD, seluruh gambar ber-`alt`, seluruh `target="_blank"` ber-`rel="noopener"`).
+- `tools/audit-manual-q1-q3.py`: seluruh spesifikasi Q1–Q3 lolos 100% (19 tautan internal, 8 tautan eksternal aman, 240 utilitas `dark:`, `@media print` v2.0 lengkap).
+- `node --check script.js`, pengecekan UTF-8 tanpa BOM & validasi keseimbangan tag HTML (0 error) serta kurung CSS (`113/113`) lulus, dan smoke test HTTP lokal 8/8 rute merespons `200 OK`.
+
+---
+
 ## [2026-11-05 · sesi 18] Personalisasi Kontak — Integrasi Akun TikTok
 
 ### 📱 Penambahan Saluran Media Sosial

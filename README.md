@@ -50,6 +50,7 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
 │       └── Piutang pelanggan.png
 ├── tools/
 │   ├── check-site.py                 ← alat QA statis otomatis (id, anchor, meta, aset)
+│   ├── audit-manual-q1-q3.py         ← audit tautan, responsivitas, dark mode & print
 │   └── generate-social-assets.ps1    ← generator aset sosial resolusi tinggi via GDI+
 ├── PLAN.md                           ← rencana kerja & progres sprint
 ├── README.md                         ← dokumentasi panduan proyek ini
@@ -66,6 +67,8 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
   - Kontribusi pribadi faktual dan terstruktur (wawancara kebutuhan operasional, analisis sistem berjalan, spesifikasi kebutuhan fungsional & non-fungsional, solusi fitur).
   - 3 tangkapan layar antarmuka sistem nyata dari folder `assets/projects/`.
   - Tombol aksi langsung ke folder rekaman demo sistem & materi presentasi di OneDrive.
+- **Desain Glassmorphism Modern v2.0**: kartu kaca buram (`.glass-card`, `.glass-card-dark`), shimmer border, tombol `.glow-btn`, orb latar animasi (`.bg-orb`), parallax hero, dan efek hover tilt 3D dengan dukungan `prefers-reduced-motion`.
+- **Proyek Mobile & Sertifikasi**: studi kasus **SakuKu** (Flutter/Dart/SQLite Drift) dan kartu sertifikasi **Elevate: AI (KOMDIGI & Microsoft)** di `#certificates`.
 - **Dark/light mode** otomatis tersimpan ke preferensi peramban (`localStorage` kunci `ayp-portfolio-theme`).
 - **Menu hamburger mobile** andal (menutup via klik tautan navigasi, tombol `Escape`, klik di luar area menu, maupun penyesuaian ukuran layar).
 - **Scroll reveal animation** berbasis IntersectionObserver dengan degradasi mulus bagi browser lawas.

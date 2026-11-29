@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-11-02 07:05 WIB
+> Terakhir diperbarui: 2026-11-29 08:42 WIB
 
 ---
 
@@ -161,12 +161,20 @@ Tahapan yang diselesaikan:
 - Verifikasi sintaks JS via `node --check script.js` (valid).
 - Sinkronisasi status di `CHANGELOG.md`, `PLAN.md`, dan `README.md` bahwa Sprint 1, 2A, dan 2B telah 100% tuntas.
 
-### Sesi 13 — 2 Nov 2026 (Sesi saat ini)
+### Sesi 13 — 2 Nov 2026 (Konversasi `7e7b6bdd`)
 **Pengujian Manual Sprint 4 (Q1–Q3 Selesai)**
 - **Q1 (Audit Tautan)**: Menguji seluruh 17 anchor internal dan 5 tautan eksternal (OneDrive, WhatsApp, LinkedIn, GitHub, email). Seluruhnya aman dengan `rel="noopener noreferrer"`.
 - **Q2 (Audit Responsif)**: Verifikasi tata letak adaptif di semua breakpoint (Mobile `<640px`, Small/Tablet `640px-768px`, Desktop `>768px-1024px+`). Ukuran tombol interaktif memenuhi standar aksesibilitas minimum >= 44x44px.
 - **Q3 (Audit Dark Mode & Print)**: Mengonfirmasi konfigurasi Tailwind dark mode (247 utilitas), persistensi preferensi di `localStorage`, sinkronisasi ikon Sun/Moon, dan style pencetakan PDF `@media print` yang rapi tanpa header/tombol.
 - Membuat skrip pengujian komprehensif `tools/audit-manual-q1-q3.py`.
+
+### Sesi 14–18 — 2–5 Nov 2026
+- Menyelesaikan setup Git & GitHub Pages (`main`), konfigurasi SEO pascadeploy (`canonical`, `og:url`, URL `og:image` absolut), serta integrasi Proyek 2 (**SakuKu**), Sertifikasi **Elevate AI (KOMDIGI & Microsoft)**, dan saluran **TikTok**.
+
+### Sesi 19 — 29 Nov 2026 (Sesi saat ini)
+**Redesign Visual v2.0 — Glassmorphism Modern & Animasi Interaktif**
+- Meningkatkan `style.css` dan `script.js` ke v2.0 dengan efek glassmorphism (`.glass-card`, `.glass-card-dark`, `.nav-blur`), background orb animasi (`.bg-orb`), `.shimmer-border`, `.glow-btn`, `.float-card`, `.pulse-dot`, stagger scroll reveal, hero orb parallax (`style.translate`), dan 3D tilt hover (`.glass-tilt`) dengan dukungan penuh `prefers-reduced-motion` serta `@media print`.
+- Memperbarui seluruh section `index.html`, membersihkan karakter UTF-8 serta kelas rusak `p-5/70`, menyelaraskan `tools/audit-manual-q1-q3.py`, dan memverifikasi QA (`check-site.py` 7/7, Q1–Q3 100%, `node --check`, HTTP smoke test 200).
 
 ---
 

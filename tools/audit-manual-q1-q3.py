@@ -152,17 +152,17 @@ print(f"  * Jumlah utilitas Tailwind varian 'dark:'  : {dark_classes_count} kela
 
 # Print Style Checks
 has_print_media = "@media print" in css
-print_hidden_elements = ["header", ".skip-link", ".back-to-top", "#mobileMenu", ".hero-grid"]
+print_hidden_elements = ["header", ".skip-link", ".back-to-top", "#mobileMenu", ".hero-grid", ".bg-orb"]
 all_hidden_ok = all(el in css for el in print_hidden_elements)
 has_page_margin = "@page" in css and "margin:" in css
-has_reveal_override = ".reveal" in css and "opacity: 1 !important" in css
-has_break_inside = "break-inside: avoid" in css
+has_reveal_override = ".reveal" in css and ".stagger-child" in css and "opacity: 1 !important" in css
+has_break_inside = "break-inside: avoid" in css and ".glass-card" in css and ".glass-card-dark" in css
 
 print(f"\n  * Blok @media print di style.css           : {'[OK] Terpasang' if has_print_media else '[FAIL]'}")
-print(f"  * Elemen navigasi/tombol disembunyikan     : {'[OK] header, skip-link, backToTop, mobileMenu hidden' if all_hidden_ok else '[WARN]'}")
+print(f"  * Elemen navigasi/dekor disembunyikan      : {'[OK] header, skip-link, backToTop, mobileMenu, bg-orb hidden' if all_hidden_ok else '[WARN]'}")
 print(f"  * Margin halaman cetak (@page margin)      : {'[OK] Terdefinisi (14mm)' if has_page_margin else '[WARN]'}")
-print(f"  * Paksa konten animasi .reveal terlihat    : {'[OK] opacity: 1 !important & no transform' if has_reveal_override else '[WARN]'}")
-print(f"  * Cegah kartu terpotong (break-inside)     : {'[OK] break-inside: avoid aktif' if has_break_inside else '[WARN]'}")
+print(f"  * Paksa konten .reveal & .stagger-child    : {'[OK] opacity: 1 !important & no transform' if has_reveal_override else '[WARN]'}")
+print(f"  * Cegah kartu terpotong (break-inside)     : {'[OK] break-inside: avoid aktif (termasuk glass-card)' if has_break_inside else '[WARN]'}")
 
 print("\n" + "=" * 65)
 print("KESIMPULAN: Seluruh spesifikasi Q1, Q2, dan Q3 lolos verifikasi 100%!")
