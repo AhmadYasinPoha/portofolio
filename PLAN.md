@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-12-02 04:07 WIB
+> Terakhir diperbarui: 2026-12-02 04:12 WIB
 
 ---
 
@@ -182,10 +182,15 @@ Tahapan yang diselesaikan:
 - Memindahkan `video presentasi.mp4` ke `assets/video-presentasi.mp4` dan membangun section `#presentation` (*Transformasi Digital pada Sektor Industri Asuransi*: Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan, dan Infrastruktur Internet + alur pembelian digital).
 - Menambahkan pemeriksaan `<video>`/`<source>` di `tools/check-site.py`, memperbarui `tools/audit-manual-q1-q3.py`, dan lolos 100% QA (7/7 statis, Q1–Q3, 330 utilitas `dark:`, HTML/CSS balance).
 
-### Sesi 21 — 2 Des 2026 (Sesi saat ini)
+### Sesi 21 — 2 Des 2026 (Konversasi `7e7b6bdd`)
 **Penambahan Daftar Tools & Pembersihan Catatan Pelamar**
 - Menambahkan kartu interaktif **Tools & Perangkat Kerja** di section `#skills` (`VS Code`, `Antigravity`, `Laragon`, `Canva`, `CapCut`, dan `Microsoft Office 365: PowerPoint, Excel & Word`), menyinkronkannya ke Schema JSON-LD `Person`, serta menghapus catatan internal pelamar di bawah `#skills`.
 - Lulus verifikasi ulang QA statis (`7/7`), audit Q1–Q3 (`378` utilitas `dark:`), dan keseimbangan tag HTML (`0` error).
+
+### Sesi 22 — 2 Des 2026 (Sesi saat ini)
+**Penggantian Monogram `AYP` Navbar dengan Foto Profil**
+- Mengganti badge teks `AYP` pada header menjadi foto `assets/foto-profil.jpg` (identik SHA-256 dengan `foto_profil/IMG_1199.jpg`) agar avatar langsung tampil tanpa ketergantungan pada folder `foto_profil/` yang di-ignore Git.
+- Memastikan foto Hero tidak memakai `loading="lazy"` (`object-top` aktif) serta lolos `tools/check-site.py` (7/7, 11 rujukan berkas lokal) dan audit Q1–Q3.
 
 ---
 
