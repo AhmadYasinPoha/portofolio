@@ -4,12 +4,13 @@ Semua perubahan penting pada proyek portofolio dicatat di sini.
 
 ---
 
-## [2026-12-02 · sesi 22] Penggantian Badge Monogram `AYP` Header dengan Foto Profil (`IMG_1199.jpg`)
+## [2026-12-02 · sesi 22] Pembaruan Avatar Navbar & Badge Fokus Utama Hero
 
-### 🖼️ Pembaruan Header Brand
+### 🖼️ Pembaruan Header Brand & Badge Hero
 - Mengganti badge teks monogram `AYP` pada kiri atas bilah navigasi menjadi avatar foto profil resmi `assets/foto-profil.jpg` (salinan identik dari `foto_profil/IMG_1199.jpg`, dengan `object-cover object-top`, bingkai cincin cyan, dan atribut `alt="Foto Ahmad Yasin Pohan"`).
 - Menghapus `loading="lazy"` serta menambahkan `object-top` pada foto Hero (`assets/foto-profil.jpg`) agar langsung termuat di atas lipatan (*above the fold*).
-- Verifikasi QA (`tools/check-site.py` 7/7 OK dengan 11 rujukan file lokal, `tools/audit-manual-q1-q3.py` Q1–Q3 100%, dan validasi HTML 0 error).
+- Menambahkan **Komunikasi** pada badge **Fokus Utama** kartu Hero menjadi `System · Web · Mobile · AI · Komunikasi`.
+- Verifikasi QA (`tools/check-site.py` 7/7 OK dengan 11 rujukan file lokal, `tools/audit-manual-q1-q3.py` Q1–Q3 100% dengan 378 utilitas `dark:`).
 
 ---
 

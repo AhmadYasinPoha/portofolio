@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-12-02 04:12 WIB
+> Terakhir diperbarui: 2026-12-02 04:18 WIB
 
 ---
 
@@ -188,9 +188,9 @@ Tahapan yang diselesaikan:
 - Lulus verifikasi ulang QA statis (`7/7`), audit Q1–Q3 (`378` utilitas `dark:`), dan keseimbangan tag HTML (`0` error).
 
 ### Sesi 22 — 2 Des 2026 (Sesi saat ini)
-**Penggantian Monogram `AYP` Navbar dengan Foto Profil**
+**Penggantian Monogram `AYP` Navbar & Pembaruan Badge Fokus Utama Hero**
 - Mengganti badge teks `AYP` pada header menjadi foto `assets/foto-profil.jpg` (identik SHA-256 dengan `foto_profil/IMG_1199.jpg`) agar avatar langsung tampil tanpa ketergantungan pada folder `foto_profil/` yang di-ignore Git.
-- Memastikan foto Hero tidak memakai `loading="lazy"` (`object-top` aktif) serta lolos `tools/check-site.py` (7/7, 11 rujukan berkas lokal) dan audit Q1–Q3.
+- Memastikan foto Hero tidak memakai `loading="lazy"` (`object-top` aktif), memperbarui badge **Fokus Utama** menjadi `System · Web · Mobile · AI · Komunikasi`, serta lolos `tools/check-site.py` (7/7, 11 rujukan berkas lokal) dan audit Q1–Q3.
 
 ---
 
