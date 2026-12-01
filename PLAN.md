@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-11-29 08:42 WIB
+> Terakhir diperbarui: 2026-12-02 03:34 WIB
 
 ---
 
@@ -171,10 +171,16 @@ Tahapan yang diselesaikan:
 ### Sesi 14–18 — 2–5 Nov 2026
 - Menyelesaikan setup Git & GitHub Pages (`main`), konfigurasi SEO pascadeploy (`canonical`, `og:url`, URL `og:image` absolut), serta integrasi Proyek 2 (**SakuKu**), Sertifikasi **Elevate AI (KOMDIGI & Microsoft)**, dan saluran **TikTok**.
 
-### Sesi 19 — 29 Nov 2026 (Sesi saat ini)
+### Sesi 19 — 29 Nov 2026 (Konversasi `7e7b6bdd`)
 **Redesign Visual v2.0 — Glassmorphism Modern & Animasi Interaktif**
 - Meningkatkan `style.css` dan `script.js` ke v2.0 dengan efek glassmorphism (`.glass-card`, `.glass-card-dark`, `.nav-blur`), background orb animasi (`.bg-orb`), `.shimmer-border`, `.glow-btn`, `.float-card`, `.pulse-dot`, stagger scroll reveal, hero orb parallax (`style.translate`), dan 3D tilt hover (`.glass-tilt`) dengan dukungan penuh `prefers-reduced-motion` serta `@media print`.
 - Memperbarui seluruh section `index.html`, membersihkan karakter UTF-8 serta kelas rusak `p-5/70`, menyelaraskan `tools/audit-manual-q1-q3.py`, dan memverifikasi QA (`check-site.py` 7/7, Q1–Q3 100%, `node --check`, HTTP smoke test 200).
+
+### Sesi 20 — 2 Des 2026 (Sesi saat ini)
+**Aurora Glass v3.0 & Integrasi Video Presentasi Transformasi Digital Asuransi**
+- Merombak tampilan latar menjadi `.aurora-canvas` menyeluruh pada mode terang & gelap agar kartu kaca buram membiaskan cahaya nyata, ditambah scroll progress bar (`.scroll-progress`), spotlight kursor pada kartu kaca, konektor alur langkah `01–05`, badge fokus Hero, serta **Lightbox modal** pada screenshot proyek CV Jayanti Muliatama.
+- Memindahkan `video presentasi.mp4` ke `assets/video-presentasi.mp4` dan membangun section `#presentation` (*Transformasi Digital pada Sektor Industri Asuransi*: Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan, dan Infrastruktur Internet + alur pembelian digital).
+- Menambahkan pemeriksaan `<video>`/`<source>` di `tools/check-site.py`, memperbarui `tools/audit-manual-q1-q3.py`, dan lolos 100% QA (7/7 statis, Q1–Q3, 330 utilitas `dark:`, HTML/CSS balance).
 
 ---
 

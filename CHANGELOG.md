@@ -4,6 +4,31 @@ Semua perubahan penting pada proyek portofolio dicatat di sini.
 
 ---
 
+## [2026-12-02 · sesi 20] Rombak Visual Aurora Glass v3.0 & Integrasi Video Presentasi Transformasi Digital
+
+### ✨ Peningkatan Visual & Interaktif (v3.0)
+- **`style.css` (v3.0)**:
+  - Menambahkan `.aurora-canvas` tetap di seluruh halaman (gradien radial cyan–indigo–emerald untuk mode terang agar efek kaca buram nyata terlihat, serta deep obsidian `#050a18` + aura aurora untuk mode gelap).
+  - Menambahkan reading progress bar `.scroll-progress` di tepi atas layar, efek cursor spotlight (`.glass-card::after`, `.glass-card-dark::after`), skala halus ikon langkah saat hover (`.glass-card:hover .step-number`), `.lightbox-backdrop`, serta pembaruan `@media print` untuk menyembunyikan `.aurora-canvas`, `.scroll-progress`, `#lightbox`, dan `.video-embed-box`.
+- **`script.js` (v3.0)**:
+  - Menambahkan sinkronisasi reading progress bar via `requestAnimationFrame`.
+  - Menambahkan pelacakan posisi kursor (`--mx`, `--my`) untuk efek spotlight pada seluruh kartu kaca.
+  - Menambahkan pengontrol **Lightbox Modal** (`#lightbox`) dengan navigasi tombol *Sebelumnya/Berikutnya*, pintasan keyboard (`Escape`, `ArrowLeft`, `ArrowRight`), serta pemulihan fokus aksesibel.
+- **`index.html`**:
+  - Menerapkan `#scrollProgress`, `.aurora-canvas`, badge fokus tambahan di kartu profil Hero (`System · Web · Mobile · AI`), garis konektor langkah `01–05` di `#approach`, serta tombol **Lightbox Zoom** pada 3 screenshot proyek CV Jayanti Muliatama.
+
+### 🎥 Section Baru: Presentasi Transformasi Digital Asuransi (`#presentation`)
+- Memindahkan file `video presentasi.mp4` (`27,934,176` B) ke `assets/video-presentasi.mp4` dengan `<video controls preload="metadata" playsinline>`.
+- Menambahkan tautan navigasi `#presentation` (**Presentasi**) pada navbar desktop dan menu seluler (kini 8 item seimbang).
+- Menyusun ringkasan visual **Transformasi Digital pada Sektor Industri Asuransi**: **01. Portal Layanan Mandiri** (Nasabah), **02. Portal Mitra** (Agen, Broker & Mitra), **03. Portal Perusahaan** (Karyawan & Manajemen), serta **Internet sebagai Infrastruktur Penghubung** & alur pembelian asuransi digital 3 langkah.
+
+### ✅ Hasil Verifikasi QA
+- `tools/check-site.py`: **7 ok, 0 peringatan, 0 error** (25 ID unik, 21 anchor internal, 10 berkas lokal termasuk `assets/video-presentasi.mp4`).
+- `tools/audit-manual-q1-q3.py`: seluruh spesifikasi Q1–Q3 lolos 100% (330 utilitas `dark:`, `@media print` v3.0 lengkap).
+- `node --check script.js`, pengecekan UTF-8 tanpa BOM, cek duplikasi kelas HTML (`0`), keseimbangan kurung CSS (`121/121`), dan keseimbangan tag HTML (`0` error) seluruhnya lulus.
+
+---
+
 ## [2026-11-29 · sesi 19] Redesign Visual v2.0 — Glassmorphism Modern & Animasi Interaktif
 
 ### 🎨 Peningkatan Desain & Animasi

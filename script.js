@@ -1,6 +1,6 @@
 /* ============================================
-   Ahmad Yasin Pohan – Portfolio Scripts v2.0
-   Enhanced Animations & Interactions
+   Ahmad Yasin Pohan – Portfolio Scripts v3.0
+   Aurora Glass, Spotlight, Lightbox & Scroll UX
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const prefersReducedMotion = motionQuery ? motionQuery.matches : false;
   const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+  const supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // --- Theme Toggle ---
   const root = document.documentElement;
@@ -62,7 +63,6 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', () => setMenuOpen(false))
     );
 
-    // Close with Escape and return focus to the toggle
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && isMenuOpen()) {
         setMenuOpen(false);
@@ -70,13 +70,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Close when clicking outside the menu
     document.addEventListener('click', (event) => {
       if (!isMenuOpen()) return;
       if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
     });
 
-    // Close when the layout switches to desktop
     window.addEventListener('resize', () => {
       if (isMenuOpen() && window.innerWidth >= 768) setMenuOpen(false);
     }, { passive: true });
@@ -102,31 +100,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     revealElements.forEach(el => revealObserver.observe(el));
   } else {
-    // Fallback: show everything
     revealElements.forEach(el => el.classList.add('revealed'));
   }
 
-  // --- Back to Top Button ---
+  // --- Scroll Progress Bar & Back to Top (RAF throttled) ---
+  const scrollProgress = document.getElementById('scrollProgress');
   const backToTop = document.getElementById('backToTop');
-  if (backToTop) {
+
+  if (scrollProgress || backToTop) {
     let ticking = false;
 
-    function syncBackToTop() {
-      backToTop.classList.toggle('visible', window.scrollY > 400);
+    function syncScrollUI() {
+      const scrollY = window.scrollY;
+      if (backToTop) {
+        backToTop.classList.toggle('visible', scrollY > 400);
+      }
+      if (scrollProgress) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+        scrollProgress.style.transform = `scaleX(${progress})`;
+      }
       ticking = false;
     }
 
     window.addEventListener('scroll', () => {
       if (ticking) return;
       ticking = true;
-      window.requestAnimationFrame(syncBackToTop);
+      window.requestAnimationFrame(syncScrollUI);
     }, { passive: true });
 
-    syncBackToTop();
+    syncScrollUI();
 
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: scrollBehavior });
-    });
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
+      });
+    }
   }
 
   // --- Active Nav Highlighting ---
@@ -156,9 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => navObserver.observe(section));
   }
 
-  const supportsFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // --- Subtle Parallax on Hero Orbs (mouse move) ---
+  // --- Subtle Parallax on Hero Orbs ---
   if (!prefersReducedMotion && supportsFinePointer) {
     const heroSection = document.querySelector('.hero-parallax');
     if (heroSection) {
@@ -168,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
         orbs.forEach((orb, i) => {
-          const factor = (i + 1) * 12;
+          const factor = (i + 1) * 14;
           orb.style.translate = `${x * factor}px ${y * factor}px`;
         });
       });
@@ -180,20 +187,90 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // --- Smooth Hover Tilt on Glass Cards ---
+  // --- Cursor Spotlight + Optional 3D Tilt on Glass Cards ---
   if (!prefersReducedMotion && supportsFinePointer) {
-    document.querySelectorAll('.glass-tilt').forEach(card => {
+    document.querySelectorAll('.glass-card, .glass-card-dark').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const tiltX = (y - 0.5) * 6;
-        const tiltY = (x - 0.5) * -6;
-        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+
+        if (card.classList.contains('glass-tilt')) {
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const tiltX = (y - 0.5) * 6;
+          const tiltY = (x - 0.5) * -6;
+          card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+        }
       });
       card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
+        if (card.classList.contains('glass-tilt')) {
+          card.style.transform = '';
+        }
       });
+    });
+  }
+
+  // --- Project Screenshot Lightbox Modal ---
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const galleryTriggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+
+  if (lightbox && lightboxImg && galleryTriggers.length > 0) {
+    let activeIdx = 0;
+    let lastTrigger = null;
+
+    function showSlide(idx) {
+      activeIdx = (idx + galleryTriggers.length) % galleryTriggers.length;
+      const trigger = galleryTriggers[activeIdx];
+      lightboxImg.src = trigger.getAttribute('data-lightbox-src') || '';
+      lightboxImg.alt = trigger.getAttribute('data-lightbox-alt') || 'Pratinjau proyek';
+      if (lightboxCaption) {
+        lightboxCaption.textContent = trigger.getAttribute('data-lightbox-caption') || lightboxImg.alt;
+      }
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${activeIdx + 1} / ${galleryTriggers.length}`;
+      }
+    }
+
+    function openLightbox(idx, triggerEl) {
+      lastTrigger = triggerEl || null;
+      showSlide(idx);
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    galleryTriggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx, btn));
+    });
+
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightboxPrev) lightboxPrev.addEventListener('click', () => showSlide(activeIdx - 1));
+    if (lightboxNext) lightboxNext.addEventListener('click', () => showSlide(activeIdx + 1));
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') showSlide(activeIdx - 1);
+      if (event.key === 'ArrowRight') showSlide(activeIdx + 1);
     });
   }
 

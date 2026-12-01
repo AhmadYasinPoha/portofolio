@@ -44,6 +44,7 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
 │   ├── profile-photo.svg             ← placeholder foto profil (legacy)
 │   ├── og-image.png                  ← gambar preview media sosial (1200×630)
 │   ├── apple-touch-icon.png          ← ikon sentuh perangkat iOS (180×180)
+│   ├── video-presentasi.mp4          ← cuplikan video presentasi transformasi digital asuransi
 │   └── projects/                     ← tangkapan layar antarmuka sistem CV Jayanti
 │       ├── Dashboard.png
 │       ├── laporan penjualan.png
@@ -67,7 +68,8 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
   - Kontribusi pribadi faktual dan terstruktur (wawancara kebutuhan operasional, analisis sistem berjalan, spesifikasi kebutuhan fungsional & non-fungsional, solusi fitur).
   - 3 tangkapan layar antarmuka sistem nyata dari folder `assets/projects/`.
   - Tombol aksi langsung ke folder rekaman demo sistem & materi presentasi di OneDrive.
-- **Desain Glassmorphism Modern v2.0**: kartu kaca buram (`.glass-card`, `.glass-card-dark`), shimmer border, tombol `.glow-btn`, orb latar animasi (`.bg-orb`), parallax hero, dan efek hover tilt 3D dengan dukungan `prefers-reduced-motion`.
+- **Desain Aurora Glass Modern v3.0**: latar Aurora Mesh menyeluruh di mode terang & gelap, kartu kaca buram dengan spotlight kursor, shimmer border, scroll reading progress bar, konektor alur langkah `01–05`, serta **Lightbox modal** untuk memperbesar screenshot proyek.
+- **Presentasi Transformasi Digital Asuransi (`#presentation`)**: pemutar video `assets/video-presentasi.mp4` (`preload="metadata"`) beserta infografik 3 portal terhubung (Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan) dan alur infrastruktur internet.
 - **Proyek Mobile & Sertifikasi**: studi kasus **SakuKu** (Flutter/Dart/SQLite Drift) dan kartu sertifikasi **Elevate: AI (KOMDIGI & Microsoft)** di `#certificates`.
 - **Dark/light mode** otomatis tersimpan ke preferensi peramban (`localStorage` kunci `ayp-portfolio-theme`).
 - **Menu hamburger mobile** andal (menutup via klik tautan navigasi, tombol `Escape`, klik di luar area menu, maupun penyesuaian ukuran layar).

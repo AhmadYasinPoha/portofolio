@@ -80,6 +80,11 @@ class Collector(HTMLParser):
             if src and not src.startswith(REMOTE_PREFIXES):
                 self.local_refs.append(("img", src))
 
+        if tag in {"video", "source"}:
+            src = a.get("src", "") or a.get("poster", "")
+            if src and not src.startswith(REMOTE_PREFIXES):
+                self.local_refs.append((tag, src))
+
         if tag == "link":
             href = a.get("href", "")
             if href and not href.startswith(REMOTE_PREFIXES):
