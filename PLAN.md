@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-12-02 04:01 WIB
+> Terakhir diperbarui: 2026-12-02 04:07 WIB
 
 ---
 
@@ -183,9 +183,9 @@ Tahapan yang diselesaikan:
 - Menambahkan pemeriksaan `<video>`/`<source>` di `tools/check-site.py`, memperbarui `tools/audit-manual-q1-q3.py`, dan lolos 100% QA (7/7 statis, Q1–Q3, 330 utilitas `dark:`, HTML/CSS balance).
 
 ### Sesi 21 — 2 Des 2026 (Sesi saat ini)
-**Penambahan Daftar Tools & Perangkat Kerja**
-- Menambahkan kartu interaktif **Tools & Perangkat Kerja** di section `#skills` (`VS Code`, `Antigravity`, `Laragon`, `Canva`, `CapCut`, dan `Microsoft Office 365: PowerPoint, Excel & Word`) serta menyinkronkannya ke Schema JSON-LD `Person`.
-- Lulus verifikasi ulang QA statis (`7/7`), audit Q1–Q3 (`379` utilitas `dark:`), dan keseimbangan tag HTML (`0` error).
+**Penambahan Daftar Tools & Pembersihan Catatan Pelamar**
+- Menambahkan kartu interaktif **Tools & Perangkat Kerja** di section `#skills` (`VS Code`, `Antigravity`, `Laragon`, `Canva`, `CapCut`, dan `Microsoft Office 365: PowerPoint, Excel & Word`), menyinkronkannya ke Schema JSON-LD `Person`, serta menghapus catatan internal pelamar di bawah `#skills`.
+- Lulus verifikasi ulang QA statis (`7/7`), audit Q1–Q3 (`378` utilitas `dark:`), dan keseimbangan tag HTML (`0` error).
 
 ---
 

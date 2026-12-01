@@ -10,7 +10,8 @@ Semua perubahan penting pada proyek portofolio dicatat di sini.
 - Menambahkan blok **Tools & Perangkat Kerja** bergaya glassmorphism di bawah 4 pilar kompetensi pada `index.html`:
   - **VS Code** (*Code Editor*), **Antigravity** (*AI Development Workspace*), **Laragon** (*Local Server & Database*), **Canva** (*Graphic Design*), **CapCut** (*Video Editing*), dan **Microsoft Office 365** (*PowerPoint, Excel & Word*).
 - Menambahkan daftar tools tersebut ke properti `knowsAbout` pada Schema JSON-LD `Person` untuk sinkronisasi SEO.
-- Memverifikasi QA ulang pasca edit (`tools/check-site.py` 7/7 OK, `tools/audit-manual-q1-q3.py` Q1–Q3 100% dengan 379 utilitas `dark:`, validasi HTML 0 error).
+- Menghapus paragraf catatan internal pelamar di bagian bawah section `#skills` agar tampilan fokus bagi perekrut.
+- Memverifikasi QA ulang pasca edit (`tools/check-site.py` 7/7 OK, `tools/audit-manual-q1-q3.py` Q1–Q3 100% dengan 378 utilitas `dark:`, validasi HTML 0 error).
 
 ---
 
