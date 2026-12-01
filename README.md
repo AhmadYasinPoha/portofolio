@@ -70,6 +70,7 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
   - Tombol aksi langsung ke folder rekaman demo sistem & materi presentasi di OneDrive.
 - **Desain Aurora Glass Modern v3.0**: latar Aurora Mesh menyeluruh di mode terang & gelap, kartu kaca buram dengan spotlight kursor, shimmer border, scroll reading progress bar, konektor alur langkah `01–05`, serta **Lightbox modal** untuk memperbesar screenshot proyek.
 - **Presentasi Transformasi Digital Asuransi (`#presentation`)**: pemutar video `assets/video-presentasi.mp4` (`preload="metadata"`) beserta infografik 3 portal terhubung (Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan) dan alur infrastruktur internet.
+- **Panel Tools & Perangkat Kerja (`#skills`)**: menampilkan VS Code, Antigravity, Laragon, Canva, CapCut, dan Microsoft Office 365 (PowerPoint, Excel, Word).
 - **Proyek Mobile & Sertifikasi**: studi kasus **SakuKu** (Flutter/Dart/SQLite Drift) dan kartu sertifikasi **Elevate: AI (KOMDIGI & Microsoft)** di `#certificates`.
 - **Dark/light mode** otomatis tersimpan ke preferensi peramban (`localStorage` kunci `ayp-portfolio-theme`).
 - **Menu hamburger mobile** andal (menutup via klik tautan navigasi, tombol `Escape`, klik di luar area menu, maupun penyesuaian ukuran layar).
