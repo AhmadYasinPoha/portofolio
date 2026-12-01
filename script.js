@@ -274,6 +274,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Pause Other Presentation Video When One Plays ---
+  const presentationVideos = Array.from(document.querySelectorAll('#presentation video'));
+  if (presentationVideos.length > 1) {
+    presentationVideos.forEach(video => {
+      video.addEventListener('play', () => {
+        presentationVideos.forEach(other => {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
+    });
+  }
+
   // --- Counter Animation (for stats if present) ---
   document.querySelectorAll('[data-count-to]').forEach(el => {
     const target = parseInt(el.dataset.countTo, 10);

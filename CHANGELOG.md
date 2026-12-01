@@ -4,6 +4,16 @@ Semua perubahan penting pada proyek portofolio dicatat di sini.
 
 ---
 
+## [2026-12-02 · sesi 23] Integrasi Video Presentasi Lanjutan (Part 2 Berdampingan)
+
+### 🎬 Dual Video Showcase di `#presentation`
+- Menambahkan `assets/video-presentasi-2.mp4` (`~28,1 MB` / `29.473.650` B) berdampingan 2 kolom (`md:grid-cols-2`) dengan **Part 1** (`assets/video-presentasi.mp4`) di dalam kartu utama section `#presentation`.
+- Menata ringkasan **Inti Presentasi** & 3 sorotan nilai di bawah kedua video dalam tata letak 2 kolom (`lg:grid-cols-[1fr_1.1fr]`).
+- Menambahkan logika auto-pause di `script.js` agar saat satu video presentasi diputar, pemutar video lainnya otomatis dijeda.
+- Verifikasi QA (`tools/check-site.py` 7/7 OK dengan 26 ID unik dan 12 rujukan file lokal, `tools/audit-manual-q1-q3.py` Q1–Q3 100% dengan 386 utilitas `dark:`, serta `node --check script.js`).
+
+---
+
 ## [2026-12-02 · sesi 22] Pembaruan Avatar Navbar & Badge Fokus Utama Hero
 
 ### 🖼️ Pembaruan Header Brand & Badge Hero

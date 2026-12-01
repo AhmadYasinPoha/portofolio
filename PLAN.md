@@ -1,7 +1,7 @@
 # 📋 PLAN & PROGRESS — Portofolio Ahmad Yasin Pohan
 
 > **Dokumen ini merupakan rekonstruksi plan dari seluruh sesi percakapan sebelumnya.**
-> Terakhir diperbarui: 2026-12-02 04:18 WIB
+> Terakhir diperbarui: 2026-12-02 06:12 WIB
 
 ---
 
@@ -187,10 +187,15 @@ Tahapan yang diselesaikan:
 - Menambahkan kartu interaktif **Tools & Perangkat Kerja** di section `#skills` (`VS Code`, `Antigravity`, `Laragon`, `Canva`, `CapCut`, dan `Microsoft Office 365: PowerPoint, Excel & Word`), menyinkronkannya ke Schema JSON-LD `Person`, serta menghapus catatan internal pelamar di bawah `#skills`.
 - Lulus verifikasi ulang QA statis (`7/7`), audit Q1–Q3 (`378` utilitas `dark:`), dan keseimbangan tag HTML (`0` error).
 
-### Sesi 22 — 2 Des 2026 (Sesi saat ini)
+### Sesi 22 — 2 Des 2026 (Konversasi `7e7b6bdd`)
 **Penggantian Monogram `AYP` Navbar & Pembaruan Badge Fokus Utama Hero**
 - Mengganti badge teks `AYP` pada header menjadi foto `assets/foto-profil.jpg` (identik SHA-256 dengan `foto_profil/IMG_1199.jpg`) agar avatar langsung tampil tanpa ketergantungan pada folder `foto_profil/` yang di-ignore Git.
 - Memastikan foto Hero tidak memakai `loading="lazy"` (`object-top` aktif), memperbarui badge **Fokus Utama** menjadi `System · Web · Mobile · AI · Komunikasi`, serta lolos `tools/check-site.py` (7/7, 11 rujukan berkas lokal) dan audit Q1–Q3.
+
+### Sesi 23 — 2 Des 2026 (Sesi saat ini)
+**Penambahan Video Presentasi Part 2 Berdampingan**
+- Memasang `assets/video-presentasi-2.mp4` (`~28,1 MB`) bersebelahan dengan `assets/video-presentasi.mp4` (`md:grid-cols-2`) pada section `#presentation`, plus fitur auto-pause di `script.js`.
+- Lolos verifikasi `tools/check-site.py` (`7/7`, 12 rujukan lokal), audit Q1–Q3 (`386` utilitas `dark:`), `node --check script.js`, dan keseimbangan HTML (`0` error).
 
 ---
 

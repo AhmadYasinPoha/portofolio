@@ -44,7 +44,8 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
 │   ├── profile-photo.svg             ← placeholder foto profil (legacy)
 │   ├── og-image.png                  ← gambar preview media sosial (1200×630)
 │   ├── apple-touch-icon.png          ← ikon sentuh perangkat iOS (180×180)
-│   ├── video-presentasi.mp4          ← cuplikan video presentasi transformasi digital asuransi
+│   ├── video-presentasi.mp4          ← cuplikan video presentasi part 1 (asuransi digital)
+│   ├── video-presentasi-2.mp4        ← cuplikan video presentasi part 2 (lanjutan asuransi)
 │   └── projects/                     ← tangkapan layar antarmuka sistem CV Jayanti
 │       ├── Dashboard.png
 │       ├── laporan penjualan.png
@@ -69,7 +70,7 @@ Ahmad_Yasin_Pohan_Portfolio_Updated/
   - 3 tangkapan layar antarmuka sistem nyata dari folder `assets/projects/`.
   - Tombol aksi langsung ke folder rekaman demo sistem & materi presentasi di OneDrive.
 - **Desain Aurora Glass Modern v3.0**: latar Aurora Mesh menyeluruh di mode terang & gelap, kartu kaca buram dengan spotlight kursor, shimmer border, scroll reading progress bar, konektor alur langkah `01–05`, serta **Lightbox modal** untuk memperbesar screenshot proyek.
-- **Presentasi Transformasi Digital Asuransi (`#presentation`)**: pemutar video `assets/video-presentasi.mp4` (`preload="metadata"`) beserta infografik 3 portal terhubung (Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan) dan alur infrastruktur internet.
+- **Presentasi Transformasi Digital Asuransi (`#presentation`)**: dua pemutar video bersebelahan (`assets/video-presentasi.mp4` Part 1 & `assets/video-presentasi-2.mp4` Part 2 dengan `preload="metadata"` + auto-pause) beserta infografik 3 portal terhubung (Portal Layanan Mandiri, Portal Mitra, Portal Perusahaan) dan alur infrastruktur internet.
 - **Panel Tools & Perangkat Kerja (`#skills`)**: menampilkan VS Code, Antigravity, Laragon, Canva, CapCut, dan Microsoft Office 365 (PowerPoint, Excel, Word).
 - **Proyek Mobile & Sertifikasi**: studi kasus **SakuKu** (Flutter/Dart/SQLite Drift) dan kartu sertifikasi **Elevate: AI (KOMDIGI & Microsoft)** di `#certificates`.
 - **Dark/light mode** otomatis tersimpan ke preferensi peramban (`localStorage` kunci `ayp-portfolio-theme`).
